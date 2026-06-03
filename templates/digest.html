@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Personalized Career & Scholarship Digest</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      color: #334155;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper {
+      width: 100%;
+      background-color: #f8fafc;
+      padding: 24px 0;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 36px 40px;
+      text-align: left;
+    }
+    .header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .header p {
+      margin: 0;
+      opacity: 0.85;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 32px 40px 16px 40px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+    }
+    .section-title span {
+      margin-right: 8px;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin: 0 40px 20px 40px;
+      padding: 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card-header {
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 0 0 6px 0;
+    }
+    .card-title a {
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+    .card-title a:hover {
+      text-decoration: underline;
+    }
+    .card-subtitle {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #475569;
+      margin: 0 0 12px 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      margin-right: 6px;
+      margin-bottom: 8px;
+    }
+    .badge-green { background-color: #ecfdf5; color: #065f46; }
+    .badge-blue { background-color: #eff6ff; color: #1e40af; }
+    .badge-purple { background-color: #f5f3ff; color: #5b21b6; }
+    .badge-rose { background-color: #fff1f2; color: #9f1239; }
+    
+    .grid-details {
+      display: table;
+      width: 100%;
+      margin: 16px 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 12px 0;
+    }
+    .grid-row {
+      display: table-row;
+    }
+    .grid-cell {
+      display: table-cell;
+      padding: 6px 0;
+      font-size: 0.88rem;
+    }
+    .grid-label {
+      width: 130px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .grid-val {
+      color: #334155;
+    }
+    
+    .sub-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .sub-section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+    
+    .bullet-list, .number-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .bullet-list li, .number-list li {
+      margin-bottom: 6px;
+    }
+    .bullet-list li:last-child, .number-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-apply {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff !important;
+      text-decoration: none;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 8px;
+      margin-top: 12px;
+      text-align: center;
+      transition: background-color 0.2s;
+    }
+    .btn-apply:hover {
+      background-color: #1d4ed8;
+    }
+    
+    .simple-list-card {
+      margin: 0 40px 16px 40px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .simple-item {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .simple-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+    .simple-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+    }
+    .simple-title a {
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+    .simple-title a:hover {
+      text-decoration: underline;
+    }
+    .simple-desc {
+      font-size: 0.88rem;
+      color: #475569;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .simple-meta {
+      font-size: 0.78rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .checklist-card {
+      margin: 0 40px 20px 40px;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .checklist-card h3 {
+      color: #1e40af;
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 32px 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      line-height: 1.5;
+    }
+    .footer a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    
+    @media (max-width: 600px) {
+      .header, .footer {
+        padding: 24px 20px;
+      }
+      .section-title, .card, .simple-list-card, .checklist-card {
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .grid-label {
+        width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="container">
+    
+    <!-- HEADER -->
+    <div class="header">
+      <h1>🚀 Career & Scholarship Opportunity Digest</h1>
+      <p>Customized curated opportunities for {{ date_title }}</p>
+    </div>
+
+    <!-- 1. REMOTE JOBS SECTION -->
+    <div class="section-title">
+      <span>💼</span> Remote Careers & Internships
+    </div>
+    
+    {% if jobs %}
+      {% for job in jobs %}
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              {% if job.application_link and job.application_link != 'Not specified' %}
+                <a href="{{ job.application_link }}" target="_blank">{{ job.title }}</a>
+              {% else %}
+                {{ job.title }}
+              {% endif %}
+            </h3>
+            <div class="card-subtitle">{{ job.company }}</div>
+            
+            <span class="badge badge-green">{{ job.remote_type }}</span>
+            <span class="badge badge-blue">{{ job.experience_level }}</span>
+            {% if job.salary and job.salary != 'Not specified' %}
+              <span class="badge badge-purple">💵 {{ job.salary }}</span>
+            {% endif %}
+            {% if job.deadline and job.deadline != 'Not specified' %}
+              <span class="badge badge-rose">⏰ Deadline: {{ job.deadline }}</span>
+            {% endif %}
+          </div>
+          
+          <div class="sub-section" style="margin-top: 8px; padding-top: 8px;">
+            <div class="sub-section-title">Key Skills & Tech Stack</div>
+            <ul class="bullet-list">
+              {% for skill in job.skills %}
+                <li>{{ skill }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          
+          {% if job.application_link and job.application_link != 'Not specified' %}
+            <a href="{{ job.application_link }}" class="btn-apply" target="_blank">View & Apply →</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card" style="text-align: center; color: #64748b;">
+        No new remote career opportunities found matching your criteria this week.
+      </div>
+    {% endif %}
+
+    <!-- 2. SCHOLARSHIPS SECTION -->
+    <div class="section-title">
+      <span>🎓</span> European Scholarships & Grants
+    </div>
+    
+    {% if scholarships %}
+      {% for scholarship in scholarships %}
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              {% if scholarship.application_link and scholarship.application_link != 'Not specified' %}
+                <a href="{{ scholarship.application_link }}" target="_blank">{{ scholarship.name }}</a>
+              {% else %}
+                {{ scholarship.name }}
+              {% endif %}
+            </h3>
+            <div class="card-subtitle">{{ scholarship.university_or_organization }} ({{ scholarship.country }})</div>
+            
+            <span class="badge badge-purple">🇪🇺 {{ scholarship.country }}</span>
+            {% if scholarship.deadline and scholarship.deadline != 'Not specified' %}
+              <span class="badge badge-rose">⏰ Deadline: {{ scholarship.deadline }}</span>
+            {% endif %}
+          </div>
+          
+          <div class="grid-details">
+            <div class="grid-row">
+              <div class="grid-cell grid-label">Funding:</div>
+              <div class="grid-cell grid-val">{{ scholarship.funding_coverage }}</div>
+            </div>
+            <div class="grid-row">
+              <div class="grid-cell grid-label">IELTS Status:</div>
+              <div class="grid-cell grid-val">{{ scholarship.ielts_requirement_and_alternatives }}</div>
+            </div>
+            <div class="grid-row">
+              <div class="grid-cell grid-label">Timeline:</div>
+              <div class="grid-cell grid-val">{{ scholarship.preparation_timeline }}</div>
+            </div>
+          </div>
+          
+          <div class="sub-section">
+            <div class="sub-section-title">Eligibility Criteria</div>
+            <ul class="bullet-list">
+              {% for item in scholarship.eligibility_criteria %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          
+          <div class="sub-section">
+            <div class="sub-section-title">Required Documents</div>
+            <ul class="bullet-list">
+              {% for doc in scholarship.required_documents %}
+                <li>{{ doc }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          
+          <div class="sub-section">
+            <div class="sub-section-title">Step-by-Step Application Process</div>
+            <ol class="number-list">
+              {% for step in scholarship.step_by_step_process %}
+                <li>{{ step }}</li>
+              {% endfor %}
+            </ol>
+          </div>
+          
+          <div class="sub-section">
+            <div class="sub-section-title">Tips for Selection</div>
+            <ul class="bullet-list" style="color: #065f46;">
+              {% for tip in scholarship.tips %}
+                <li><strong>Tip:</strong> {{ tip }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          
+          <div class="sub-section">
+            <div class="sub-section-title" style="color: #9f1239;">Common Mistakes to Avoid</div>
+            <ul class="bullet-list" style="color: #9f1239;">
+              {% for mistake in scholarship.common_mistakes %}
+                <li>⚠️ {{ mistake }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          
+          {% if scholarship.application_link and scholarship.application_link != 'Not specified' %}
+            <a href="{{ scholarship.application_link }}" class="btn-apply" target="_blank" style="background-color: #4f46e5;">Official Scholarship Link →</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card" style="text-align: center; color: #64748b;">
+        No active European scholarship listings found matching your preferences.
+      </div>
+    {% endif %}
+
+    <!-- 3. HACKATHONS & TECH EVENTS -->
+    <div class="section-title">
+      <span>🏆</span> Hackathons & Tech Events
+    </div>
+    
+    {% if hackathons_and_events %}
+      <div class="simple-list-card">
+        {% for event in hackathons_and_events %}
+          <div class="simple-item">
+            <h4 class="simple-title">
+              {% if event.link and event.link != 'Not specified' %}
+                <a href="{{ event.link }}" target="_blank">{{ event.name }}</a>
+              {% else %}
+                {{ event.name }}
+              {% endif %}
+            </h4>
+            <p class="simple-desc">{{ event.description }}</p>
+            <div class="simple-meta">📅 Event Date/Deadline: {{ event.date }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align: center; color: #64748b;">
+        No active tech competitions or hackathons listed this week.
+      </div>
+    {% endif %}
+
+    <!-- 4. AI NEWS & TOOLS -->
+    <div class="section-title">
+      <span>⚡</span> AI Tools & Frameworks
+    </div>
+    
+    {% if ai_news_and_tools %}
+      <div class="simple-list-card">
+        {% for tool in ai_news_and_tools %}
+          <div class="simple-item">
+            <h4 class="simple-title">
+              {% if tool.link and tool.link != 'Not specified' %}
+                <a href="{{ tool.link }}" target="_blank">{{ tool.title }}</a>
+              {% else %}
+                {{ tool.title }}
+              {% endif %}
+            </h4>
+            <p class="simple-desc">{{ tool.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align: center; color: #64748b;">
+        No new AI tool announcements compiled for this period.
+      </div>
+    {% endif %}
+
+    <!-- 5. LEARNING RESOURCES -->
+    <div class="section-title">
+      <span>📚</span> Learning & Development Resources
+    </div>
+    
+    {% if learning_resources %}
+      <div class="simple-list-card">
+        {% for resource in learning_resources %}
+          <div class="simple-item">
+            <h4 class="simple-title">
+              {% if resource.link and resource.link != 'Not specified' %}
+                <a href="{{ resource.link }}" target="_blank">{{ resource.title }}</a>
+              {% else %}
+                {{ resource.title }}
+              {% endif %}
+            </h4>
+            <p class="simple-desc">{{ resource.description }}</p>
+            <div class="simple-meta">📁 Category: {{ resource.category }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align: center; color: #64748b;">
+        No learning resources added for this period.
+      </div>
+    {% endif %}
+
+    <!-- 6. SELF-REFLECTION CHECKLIST -->
+    {% if reflection_questions %}
+      <div class="checklist-card">
+        <h3>💡 Questions to Ask Yourself Before Applying:</h3>
+        <ul class="bullet-list" style="color: #1e3a8a;">
+          {% for question in reflection_questions %}
+            <li>{{ question }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>This customized career opportunities email is automatically curated and delivered to your inbox every Monday and Tuesday.</p>
+      <p>To configure your preferences, edit your local settings in <code>config.py</code>.</p>
+      <p style="margin-top: 16px; font-size: 0.75rem; opacity: 0.7;">
+        Generated on {{ generated_at }} | Powered by Gemini API with Search Grounding
+      </p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
